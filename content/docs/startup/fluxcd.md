@@ -2,7 +2,7 @@
 title: FluxCD
 weight: 2
 prev: /docs/startup/kubernetes/
-next: /docs/apps/
+next: /docs/infrastructure/
 ---
 
 [Flux](https://fluxcd.io/) is the GitOps engine that keeps the cluster in sync with the repository.
@@ -40,7 +40,7 @@ The cluster is split into four Flux Kustomizations, each with its own sync inter
 |---|---|---|
 | apps | `apps/staging` | 15m |
 | databases | `databases` | 15m |
-| infra-controllers | `infrastructure/controllers/staging` | 1h |
+| infr-controllers | `infrastructure/controllers/staging` | 1h |
 | monitoring | `monitoring/controllers/staging` | 1h |
 
 ## Important Notes
@@ -48,6 +48,10 @@ The cluster is split into four Flux Kustomizations, each with its own sync inter
 **Flux tracks `main` only.** There is no staging/dev branch reconciliation—everything
 flows through `main`. For urgent fixes, `kubectl patch` is the fast path, but the
 change must land in Git to persist across the next reconciliation.
+
+**Images are pinned.** Almost all the images I build are pinned to a digest, not just to a tag,
+so a pod restart can't bring in different code. A new version goes live only through a commit, and
+[Renovate](/blog/renovate/) opens the pull requests for the updates.
 
 **HelmRelease values** are passed via `valuesFrom` referencing kustomize hash-named ConfigMaps.
 If a ConfigMap is updated, the pod won't restart automatically—you need to delete the pod manually

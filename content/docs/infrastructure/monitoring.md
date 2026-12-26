@@ -13,13 +13,14 @@ full set of Kubernetes recording rules and dashboards.
 
 **Prometheus** scrapes metrics from all cluster components via `ServiceMonitor` and `PodMonitor` CRDs.
 Adding a new scrape target is as simple as creating a `ServiceMonitor` in the right namespace.
+Metrics are stored on a persistent volume, so they survive a restart.
 
 **Grafana** provides dashboards for cluster health, workload performance, and custom app metrics.
 Dashboards can be provisioned automatically via ConfigMaps labeled `grafana_dashboard: "1"`.
 The Grafana sidecar picks them up without a pod restart.
 
-**Alertmanager** handles alert routing. No external notification target is configured yet—
-mostly used to understand alert evaluation at this point.
+**Alertmanager** handles alert routing. It also receives the alerts
+raised by [Falco](/docs/security/falco).
 
 ## Security Monitoring Metrics
 
@@ -33,6 +34,21 @@ Falco Talon exposes Prometheus metrics for every action it fires:
 
 These are scraped automatically via a `ServiceMonitor` on the Falco Talon service,
 and a bundled Grafana dashboard surfaces them under **Dashboards → falco-talon**.
+
+## Keeping Alerts Honest
+
+An alert that always fires is an alert nobody reads. On Talos, `kube-controller-manager`, `kube-scheduler`
+and `kube-proxy` expose their metrics on localhost only by default, so Prometheus can't reach them and reports them as
+down. Those checks are disabled in the chart values:
+
+```yaml
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+```
 
 ## Adding Custom Dashboards
 

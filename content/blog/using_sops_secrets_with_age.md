@@ -66,7 +66,7 @@ sops --age=$AGE_PUBLIC \
   --encrypt --encrypted-regex '^(data|stringData)$' --in-place secret.yaml
 ```
 
-This produces an encrypted secret. You can see an example in my [Homelab repository](https://github.com/FedericoSerini/homelab/blob/main/apps/staging/linkding/linkding-secret.yaml).
+This produces an encrypted secret, which is safe to commit to the repository.
 
 ---
 

@@ -1,5 +1,7 @@
 # Hugo configuration file
 title: Federico Serini | Site Reliability Engineer
+baseURL: https://www.federicoserinidev.com/
+enableRobotsTXT: true
 
 # import hextra as module
 module:
@@ -36,7 +38,7 @@ menu:
       url: "https://github.com/FedericoSerini"
       params:
         icon: github
-    - name: LindedIn
+    - name: LinkedIn
       weight: 6
       url: "https://www.linkedin.com/in/federico-serini-dev"
       params:

@@ -48,12 +48,12 @@ every infrastructure change. Format is intentionally compact — the plugin load
 into context without burning tokens on verbose YAML.
 
 ```
-CLUSTER: Talos v1.13.3 / k8s v1.36.1
+CLUSTER: <OS and Kubernetes versions>
 APPS:
-  bookstack  ns:bookstack  img:linuxserver/bookstack:26.03  port:80  db:MariaDB  host:bookstack.federicoserini.com
+  my-app  ns:my-app  img:registry.example.com/my-app  port:<port>  db:<type>  host:my-app.example.com
   ...
 KNOWN TRAPS:
-  Falco chart 9.0.0: daemon config must be nested under the `falco:` key — top-level is silently ignored
+  Falco chart: daemon config must be nested under the `falco:` key — top-level is silently ignored
   ...
 ```
 

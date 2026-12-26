@@ -11,35 +11,37 @@ a container spawning a shell, a package manager running inside a pod.
 
 ## Setup
 
-Falco runs as a HelmRelease (`falco@9.0.0`) in the `falco` namespace, using the `modern_ebpf` driver.
+Falco runs as a HelmRelease, using the `modern_ebpf` driver.
 This attaches directly to the kernel via eBPF tracepoints—no kernel module needed,
 which fits well with Talos's immutable approach.
 
 One prerequisite on Talos: the kernel sysctl `kernel.perf_event_paranoid` must be set to `1`
-(Talos defaults to `3`). This is patched into the node machine config and committed to the repo.
+(Talos defaults to `3`). This is patched into the node machine config.
 
 ## Automated Response: Falco Talon
 
-Monitoring is only half the story. When Falco detects a critical event, [Falco Talon](https://falco-talon.org/)
+Monitoring is only half the story. When Falco detects a critical event, [Falco Talon](https://github.com/falcosecurity/falco-talon)
 takes action automatically—no manual intervention needed.
 
-Talon (`falco-talon@0.4.0`) receives Falco events via HTTP output and executes a configured response.
+Talon receives Falco events via HTTP output and executes a configured response.
 
-### Active Rule
+### Critical Means Gone
 
-```yaml
-- action: kubernetes:terminate-pod
-  match:
-    priority: CRITICAL
-    output_fields:
-      k8s.ns.name: bookstack
-```
+Any `CRITICAL` event terminates the pod that caused it. Kubernetes then starts a clean one from the original image.
+The components the node needs to recover are excluded: killing the network or the storage
+to stop an intruder would do the intruder's job.
 
-Any `CRITICAL`-priority Falco event originating from the `bookstack` namespace triggers
-an immediate pod termination. The pod is gone in under a second.
+Everything below `CRITICAL` only raises an alert, which goes through Alertmanager.
 
-The rule that currently fires this is **Block Package Managers Execution**—if anything
-inside the bookstack pod runs `curl`, `wget`, `apt`, `apk`, or similar, the pod is terminated.
+### Fewer Rules, Better Rules
+
+An automatic kill is only as good as the rules behind it. Three choices keep false alarms away:
+
+- **Allow-list of rules**: only the rules I picked are active, so an update can't switch on a new one by itself
+- **Known exceptions**: what is normal in this cluster, like the storage driver mounting disks, is declared explicitly
+- **Stricter where it matters**: the apps reachable from the Internet run one known program each, so anything else is suspicious
+
+Before enabling the kill, I ran test attacks against throwaway pods: they were terminated within a couple of seconds.
 
 ### Observability
 

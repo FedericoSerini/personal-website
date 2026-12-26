@@ -15,6 +15,7 @@ Rather than using a stock Talos image, I build a custom one via the
 
 - `iscsi-tools` — Synology CSI driver dependency
 - `tailscale` — VPN access to the cluster
+- `i915` — Intel GPU support
 
 The result is a schematic ID that pins the exact image used to provision the node.
 Reproducible and auditable.

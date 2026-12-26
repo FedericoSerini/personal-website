@@ -2,8 +2,8 @@
 linkTitle: Infrastructure
 weight: 4
 title: Infrastructure
-prev: /docs/apps/mealie/
-next: /docs/Infrastructure/operators/
+prev: /docs/startup/fluxcd/
+next: /docs/infrastructure/operators/
 sidebar:
   open: true
 ---

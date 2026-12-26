@@ -87,7 +87,7 @@ Cons: Needs advanced tooling (Istio, Flagger, Argo Rollouts), proper metrics & a
 * Risk needs to be managed progressively
 * You have observability in place (Prometheus, Grafana, etc.)
 
-## Final thoughs
+## Final thoughts
 
 Choosing the right deployment strategy depends on:
 

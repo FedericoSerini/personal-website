@@ -45,5 +45,5 @@ Flux's `kustomize-controller` handles decryption transparently. The Age private 
 `sops-age` Kubernetes secret in the `flux-system` namespace. Flux never logs or exposes
 the decrypted values—they go straight into the target Secret resource.
 
-**Never decrypt secrets in the terminal.** If you need to inspect a value, use
-`kubectl get secret <name> -n <ns> -o jsonpath='{.data.<key>}' | base64 -d`.
+**Never print a decrypted secret in the terminal.** It ends up in the scrollback, in recordings, and in the context
+of any AI assistant that reads the output. If a value is lost, generate a new one instead of reading the old one.

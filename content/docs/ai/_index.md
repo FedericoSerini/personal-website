@@ -2,7 +2,7 @@
 linkTitle: AI
 title: AI Operations
 weight: 6
-prev: /docs/security/keycloak/
+prev: /docs/security/network/
 next: /docs/ai/claude-code/
 sidebar:
   open: true

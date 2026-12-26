@@ -11,7 +11,7 @@ description: "A brief introduction to the 12-Factor app methodology"
 keywords: ["DevOps", "software development", "12 Factor app", "methodology"]
 --- 
 
-In my Devops journey I have faced an interisting manifest about modern software
+In my DevOps journey I have faced an interesting manifest about modern software
 development applications. The [12-Factor App](https://12factor.net/) methodology
 provides a set of best practices for building applications suited for
 cloud-native environments. Even if most of them seems "trivial",
