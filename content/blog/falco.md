@@ -27,12 +27,12 @@ You can check out my actual deployment setup here:
 
 I’m deploying Falco using Helm and Flux, and most of the configuration is kept
 clean—except for one key customization: I needed to create a custom Falco rule
-to avoid a potential exploit from my BookStack deployment.
+to avoid a potential exploit from one of my third-party apps.
 
-BookStack is an application that, unfortunately, starts its pods as root.
+That app, unfortunately, starts its pods as root.
 Since I don’t directly control the release, I couldn’t just fix that upstream
 or tweak the container image so I wrote a custom rule exception to alert if
-a strange behavior happens inside the BookStack container.
+a strange behavior happens inside its container.
 
 ## Falco Rule Overrides
 
@@ -44,7 +44,7 @@ customRules:
         - list: forbidden_cmd
           items: [apk, curl, wget]
         - list: kube_namespaces
-          items: [bookstack]
+          items: [my-app]
         - macro: checked_namespaces
           condition: k8smeta.ns.name in (kube_namespaces)
         - macro: forbidden_procs
@@ -69,7 +69,7 @@ customRules:
 ```
 
 This actually checks if suspicious commands are triggered inside a container,
-specifically ones of "bookstack"
+specifically the ones in the "my-app" namespace.
 
 ## Sneaky problem
 
@@ -115,6 +115,6 @@ Setting up Falco in my homelab has been a fun deep dive into runtime security
 and practical DevSecOps. It’s not just a checkbox—it’s a signal layer that
 helps you trust what’s actually happening in your cluster.
 
-If you're self-hosting apps like BookStack (or anything else you don’t fully control),
+If you're self-hosting third-party apps (or anything else you don’t fully control),
 tools like Falco become even more valuable—but only if you tailor them smartly,
 rather than turning them off when things get noisy.

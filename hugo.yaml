@@ -48,6 +48,7 @@ params:
   navbar:
     displayTitle: true
     displayLogo: false
+    width: full
 
   footer:
     displayCopyright: false
@@ -59,7 +60,8 @@ params:
   page:
     width: full
 
-  author: "Federico Serini"
+  author:
+    name: "Federico Serini"
 
   description: "Learn more about Federico Serini, a Site Reliability Engineer passionate about Kubernetes, GitOps, and cloud automation."
 

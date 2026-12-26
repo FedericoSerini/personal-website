@@ -54,7 +54,7 @@ And here’s a snippet of the JSON config I used:
   "extends": [
     "config:recommended"
   ],
-  "ignoreDeps": ["ghcr.io/federicoserini/phos-metadata-service"],
+  "ignoreDeps": ["ghcr.io/<user>/<private-image>"],
   "kubernetes": {
     "fileMatch": [
       "\\.yaml$"
